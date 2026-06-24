@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/navigation"
+    app:startDestination="@id/menu">
+
+    <fragment
+        android:id="@+id/menu"
+        android:name="com.example.unicalc.Menu"
+        android:label="Menu"
+        tools:layout="@layout/fragment_menu">
+        <action
+            android:id="@+id/action_menu_to_temperatura"
+            app:destination="@id/temperatura" />
+        <action
+            android:id="@+id/action_menu_to_napiwki"
+            app:destination="@id/napiwki" />
+        <action
+            android:id="@+id/action_menu_to_dlugosc"
+            app:destination="@id/dlugosc" />
+        <action
+            android:id="@+id/action_menu_to_pole"
+            app:destination="@id/pole" >
+            <argument
+                android:name="czyZObj"
+                app:argType="boolean" />
+        </action>
+        <action
+            android:id="@+id/action_menu_to_objetosc"
+            app:destination="@id/objetosc" />
+        <action
+            android:id="@+id/action_menu_to_data"
+            app:destination="@id/data" />
+        <action
+            android:id="@+id/action_menu_to_bmi"
+            app:destination="@id/bmi" />
+        <action
+            android:id="@+id/action_menu_to_srednia"
+            app:destination="@id/srednia" />
+    </fragment>
+    <fragment
+        android:id="@+id/temperatura"
+        android:name="com.example.unicalc.Temperatura"
+        android:label="Temperatura"
+        tools:layout="@layout/fragment_temperatura">
+        <action
+            android:id="@+id/action_temperatura_to_menu"
+            app:destination="@id/menu" />
+    </fragment>
+    <fragment
+        android:id="@+id/napiwki"
+        android:name="com.example.unicalc.Napiwki"
+        android:label="Napiwki"
+        tools:layout="@layout/fragment_napiwki">
+        <action
+            android:id="@+id/action_napiwki_to_menu"
+            app:destination="@id/menu" />
+    </fragment>
+    <fragment
+        android:id="@+id/dlugosc"
+        android:name="com.example.unicalc.Dlugosc"
+        android:label="Długość"
+        tools:layout="@layout/fragment_dlugosc">
+        <action
+            android:id="@+id/action_dlugosc_to_menu"
+            app:destination="@id/menu" />
+    </fragment>
+    <fragment
+        android:id="@+id/pole"
+        android:name="com.example.unicalc.Pole"
+        android:label="Pole powierzchni"
+        tools:layout="@layout/fragment_pole">
+        <action
+            android:id="@+id/action_pole_to_menu"
+            app:destination="@id/menu" />
+        <action
+            android:id="@+id/action_pole_to_objetosc"
+            app:destination="@id/objetosc" >
+            <argument
+                android:name="pole"
+                app:argType="float" />
+        </action>
+        <argument
+            android:name="czyZObj"
+            app:argType="boolean"
+            android:defaultValue="false" />
+    </fragment>
+    <fragment
+        android:id="@+id/objetosc"
+        android:name="com.example.unicalc.Objetosc"
+        android:label="Objętość"
+        tools:layout="@layout/fragment_objetosc">
+        <action
+            android:id="@+id/action_objetosc_to_menu"
+            app:destination="@id/menu" >
+        </action>
+        <action
+            android:id="@+id/action_objetosc_to_pole"
+            app:destination="@id/pole" >
+            <argument
+                android:name="czyZObj"
+                app:argType="boolean" />
+        </action>
+        <argument
+            android:name="pole"
+            app:argType="float"
+            android:defaultValue="0" />
+    </fragment>
+    <fragment
+        android:id="@+id/data"
+        android:name="com.example.unicalc.Data"
+        android:label="Data i czas"
+        tools:layout="@layout/fragment_data">
+        <action
+            android:id="@+id/action_data_to_menu"
+            app:destination="@id/menu" />
+    </fragment>
+    <fragment
+        android:id="@+id/bmi"
+        android:name="com.example.unicalc.Bmi"
+        android:label="Bmi"
+        tools:layout="@layout/fragment_bmi">
+        <action
+            android:id="@+id/action_bmi_to_menu"
+            app:destination="@id/menu" />
+    </fragment>
+    <fragment
+        android:id="@+id/srednia"
+        android:name="com.example.unicalc.Srednia"
+        android:label="Średnia ocen"
+        tools:layout="@layout/fragment_srednia">
+        <action
+            android:id="@+id/action_srednia_to_menu"
+            app:destination="@id/menu" />
+    </fragment>
+</navigation>
